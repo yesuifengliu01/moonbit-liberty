@@ -28,5 +28,5 @@ MoonBit STA（项目liberty，账号yesuifengliu01）将Liberty、已映射标�
 完成度由JS、原生及Wasm-GC相关回归、真实Node消费者及固定OpenSTA 2.0.17对照支持，涉及四类路径、真实Sky130触发器、单位/名称、数值与覆盖边界。证据适用于已列模型和样例，不代表生产签核或赛事验收；可复现用法与依据见README、VALIDATION。
 不支持保持时间、多/异步时钟、锁存器、RC/OCV、完整Tcl/Verilog、向量系统或TNS；用量统计不展开层次、校验pin连接或换算物理面积。输入不自动识别其他编码，成功写出也不证明下游持久化。相关局部检查与必需完整CI区分列在CI-PLAN.md，历史外部参考不重复计作新证据。
 
-项目仓库：[yesuifengliu01/moonbit-liberty](https://github.com/yesuifengliu01/moonbit-liberty)，模块 `yesuifengliu01/sta`。实际复用仓库为[SongYZZZ/moon-liberty](https://github.com/SongYZZZ/moon-liberty) 0.4.1，解析/模型/查表及原作者NOTICE均保留。
+项目仓库：[yesuifengliu01/moonbit-liberty](https://github.com/yesuifengliu01/moonbit-liberty)，模块 `yesuifengliu01/sta`。实际复用仓库为[SongYZZZ/moon-liberty](https://github.com/SongYZZZ/moon-liberty) 0.5.0，解析/模型/查表及原作者NOTICE均保留。
 根LICENSE为Apache-2.0，上游同许可；[Sky130数据仓库](https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd)亦按Apache-2.0附独立许可和来源。OpenSTA以GPL-3.0-or-later外部进程验证，不作为运行时组件随包分发。
