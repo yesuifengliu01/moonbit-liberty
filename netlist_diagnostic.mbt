@@ -3,9 +3,10 @@
 /// the standalone Netlist root. Empty string is root; array indices are 0-based.
 /// Missing fields point to the intended child; non-object values to themselves.
 /// This is not a source character span. Unknown fields remain ignored.
+#derive(Debug)
 pub suberror NetlistJsonDiagnostic {
   NetlistJsonDiagnostic(STAError, String)
-} derive(Debug)
+}
 
 ///|
 priv struct NetlistJsonCursor {

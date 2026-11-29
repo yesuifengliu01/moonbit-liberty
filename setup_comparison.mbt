@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum SetupChangeStatus {
   SetupDeltaRegressed
   SetupDeltaImproved
@@ -10,18 +11,20 @@ pub(all) enum SetupChangeStatus {
   SetupDeltaCandidateUnknown
   SetupDeltaBothUnknown
   SetupDeltaOverflow
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum SetupComparisonStatus {
   NoSetupRegression
   SetupRegressed
   SetupComparisonIncomplete
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
 /// Exact existing report pin/edge identity. Unknown/nonrepresentable values
 /// are omitted rather than invented as zero. Delta is candidate minus baseline.
+#derive(Debug, ToJson)
 pub(all) struct SetupSlackChange {
   pin : String
   edge : Edge
@@ -29,11 +32,12 @@ pub(all) struct SetupSlackChange {
   baseline_slack_seconds : Double?
   candidate_slack_seconds : Double?
   slack_delta_seconds : Double?
-} derive(Debug, ToJson)
+}
 
 ///|
 /// Relative setup-slack preservation only, not absolute setup compliance or
 /// proof of matching model/constraints. Rows follow baseline then added order.
+#derive(Debug, ToJson)
 pub(all) struct SetupComparison {
   status : SetupComparisonStatus
   unit : String
@@ -45,7 +49,7 @@ pub(all) struct SetupComparison {
   regressed_endpoint_edges : Int32
   incomplete_endpoint_edges : Int32
   rows : Array[SetupSlackChange]
-} derive(Debug, ToJson)
+}
 
 ///|
 priv struct SetupSnapshot {

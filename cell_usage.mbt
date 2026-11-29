@@ -1,16 +1,18 @@
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum CellAreaState {
   KnownArea
   MissingArea
   InvalidArea
   UnmappedCell
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum CellUsageStatus {
   UsageComplete
   UsageIncomplete
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl ToJson for CellUsageStatus with fn to_json(self : CellUsageStatus) -> Json {
@@ -23,6 +25,7 @@ pub impl ToJson for CellUsageStatus with fn to_json(self : CellUsageStatus) -> J
 
 ///|
 /// One declared instance, in input order. Names are raw, without pin escaping.
+#derive(Debug, ToJson)
 pub(all) struct InstanceUsage {
   index : Int32
   instance : String
@@ -31,10 +34,11 @@ pub(all) struct InstanceUsage {
   declared_area : Double?
   raw_area : String?
   issue : String?
-} derive(Debug, ToJson)
+}
 
 ///|
 /// One used cell, in first-use order. No missing area is replaced with zero.
+#derive(Debug, ToJson)
 pub(all) struct CellUsage {
   cell : String
   instance_count : Int32
@@ -44,11 +48,12 @@ pub(all) struct CellUsage {
   issue : String?
   area_overflow : Bool
   total_declared_area : Double?
-} derive(Debug, ToJson)
+}
 
 ///|
 /// Flat mapped-instance census, independent of timing/SDC. Area stays in raw
 /// Liberty declared units; Complete describes area coverage, not graph/signoff.
+#derive(Debug, ToJson)
 pub(all) struct CellUsageReport {
   status : CellUsageStatus
   unit : String
@@ -64,7 +69,7 @@ pub(all) struct CellUsageReport {
   total_declared_area : Double?
   cells : Array[CellUsage]
   instances : Array[InstanceUsage]
-} derive(Debug, ToJson)
+}
 
 ///|
 fn cell_usage_definition(

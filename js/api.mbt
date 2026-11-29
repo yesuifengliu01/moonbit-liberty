@@ -10,12 +10,14 @@ fn without_initial_bom(text : String) -> String {
 
 ///|
 /// Existing-report priority query; optional initial file BOM only.
+#export_name("prioritize_setup_json")
 pub fn prioritize_setup_json(report : String, max_endpoints : Double) -> String {
   @sta.prioritize_setup_json(without_initial_bom(report), max_endpoints)
 }
 
 ///|
 /// Compare two existing success-report files, each with an optional file BOM.
+#export_name("compare_setup_json")
 pub fn compare_setup_json(
   baseline : String,
   candidate : String,
@@ -30,6 +32,7 @@ pub fn compare_setup_json(
 
 ///|
 /// Scalar reference preflight; decoded files accept one initial BOM each.
+#export_name("check_netlist_references_json")
 pub fn check_netlist_references_json(
   library : String,
   netlist : String,
@@ -42,6 +45,7 @@ pub fn check_netlist_references_json(
 
 ///|
 /// Standalone declared-cell census; both UTF-8 files accept an initial BOM.
+#export_name("analyze_cell_usage_json")
 pub fn analyze_cell_usage_json(library : String, netlist : String) -> String {
   @sta.analyze_cell_usage_json(
     without_initial_bom(library),
@@ -51,6 +55,7 @@ pub fn analyze_cell_usage_json(library : String, netlist : String) -> String {
 
 ///|
 /// Three UTF-8 decoded files plus the existing NLDM policy name; SDC verbatim.
+#export_name("analyze_pin_limits_json")
 pub fn analyze_pin_limits_json(
   library : String,
   netlist : String,
@@ -67,6 +72,7 @@ pub fn analyze_pin_limits_json(
 
 ///|
 /// Query files accept one initial BOM; SDC remains verbatim.
+#export_name("analyze_path_query_json")
 pub fn analyze_path_query_json(
   library : String,
   netlist : String,
@@ -83,6 +89,7 @@ pub fn analyze_path_query_json(
 
 ///|
 /// Batch path queries share one timing analysis; SDC remains verbatim.
+#export_name("analyze_path_queries_json")
 pub fn analyze_path_queries_json(
   library : String,
   netlist : String,
@@ -99,12 +106,14 @@ pub fn analyze_path_queries_json(
 
 ///|
 /// Standalone Netlist structural checking with optional initial file BOM.
+#export_name("check_netlist_json")
 pub fn check_netlist_json(netlist : String) -> String {
   @sta.check_netlist_json(without_initial_bom(netlist))
 }
 
 ///|
 /// Preserve SDC verbatim while accepting the existing library/netlist file BOM.
+#export_name("analyze_constraint_context_json")
 pub fn analyze_constraint_context_json(
   library : String,
   netlist : String,
@@ -119,6 +128,7 @@ pub fn analyze_constraint_context_json(
 
 ///|
 /// Standalone SDC-file checking. Preserve SDC source units exactly for positions.
+#export_name("check_sdc_json")
 pub fn check_sdc_json(
   library : String,
   netlist : String,
@@ -133,6 +143,7 @@ pub fn check_sdc_json(
 
 ///|
 /// JavaScript export adapter; domain computation belongs to the root package.
+#export_name("analyze_json")
 pub fn analyze_json(library : String, request : String) -> String {
   @sta.analyze_json(without_initial_bom(library), without_initial_bom(request))
 }
@@ -140,6 +151,7 @@ pub fn analyze_json(library : String, request : String) -> String {
 ///|
 /// Request the existing summary for an explicit host setup check. Invalid JSON,
 /// non-objects and invalid flag types retain the normal core error behavior.
+#export_name("analyze_json_for_setup_check")
 pub fn analyze_json_for_setup_check(
   library : String,
   request : String,
