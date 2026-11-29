@@ -1,30 +1,34 @@
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum PinLimitKind {
   MaxCapacitance
   MaxTransition
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum PinLimitSource {
   PinAttribute
   LibraryDefault
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum PinLimitState {
   Satisfied
   Exceeded
   NotSpecified
   InvalidLimit
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum PinLimitReportStatus {
   LimitsMet
   LimitsViolated
   InvalidLimits
   NoDeclaredLimits
-} derive(Eq, Debug)
+}
 
 ///|
 /// Unique typed constructors preserve existing unqualified SetupSummary names.
@@ -43,6 +47,7 @@ pub impl ToJson for PinLimitReportStatus with fn to_json(
 ///|
 /// One rule/pin/edge. SI units are seconds or farads as named by `unit`.
 /// Invalid/missing bounds never become zero; actuals retain original GBA values.
+#derive(Debug, ToJson)
 pub(all) struct PinLimitCheck {
   instance : String
   cell : String
@@ -59,11 +64,12 @@ pub(all) struct PinLimitCheck {
   limit_si : Double?
   margin_si : Double?
   issue : String?
-} derive(Debug, ToJson)
+}
 
 ///|
 /// Counts are rule/pin/edge records, not unique pins. Met describes applicable
 /// declared supported bounds; unspecified pins are not a coverage certificate.
+#derive(Debug, ToJson)
 pub(all) struct PinLimitReport {
   status : PinLimitReportStatus
   checked_rules : Int32
@@ -71,13 +77,14 @@ pub(all) struct PinLimitReport {
   unspecified_rules : Int32
   invalid_rules : Int32
   checks : Array[PinLimitCheck]
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct PinLimitAnalysis {
   timing : STAResult
   pin_limits : PinLimitReport
-} derive(Debug, ToJson)
+}
 
 ///|
 priv struct PinBound {

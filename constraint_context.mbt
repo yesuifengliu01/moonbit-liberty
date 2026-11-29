@@ -1,45 +1,50 @@
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum MissingLaunchKind {
   MissingInputDelay
   IdealClockNoDataArrival
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
 /// A causal step, not a timed arrival. Source has no delay; net delay is zero
 /// in the current model; timing arcs retain their evaluated delay in seconds.
+#derive(Debug, ToJson)
 pub(all) struct ConstraintWitnessStep {
   pin : String
   edge : Edge
   arc : String
   delay_seconds : Double?
-} derive(Debug, ToJson)
+}
 
 ///|
 /// One missing launch that reaches the endpoint through accepted timing arcs.
 /// `port` is the raw constraint target; `pin` uses the existing report identity.
+#derive(Debug, ToJson)
 pub(all) struct MissingLaunchWitness {
   kind : MissingLaunchKind
   port : String
   pin : String
   edge : Edge
   path : Array[ConstraintWitnessStep]
-} derive(Debug, ToJson)
+}
 
 ///|
 /// Context for an existing endpoint edge with unknown slack. This supplies at
 /// most one launch witness, not an enumeration or certificate of path coverage.
+#derive(Debug, ToJson)
 pub(all) struct EndpointConstraintContext {
   pin : String
   edge : Edge
   missing_output_delay_port : String?
   launch_witness : MissingLaunchWitness?
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct ConstraintContextAnalysis {
   timing : STAResult
   constraint_context : Array[EndpointConstraintContext]
-} derive(Debug, ToJson)
+}
 
 ///|
 priv enum ConstraintTraceLink {

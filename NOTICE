@@ -3,7 +3,7 @@ Copyright 2026 MoonBit STA contributors
 Participant/project identity: yesuifengliu01 / liberty
 
 Original MoonBit graph, constraint, propagation and adapter implementation.
-Runtime dependency: SongYZZZ/moon-liberty 0.4.1, Apache License 2.0.
+Runtime dependency: SongYZZZ/moon-liberty 0.5.0, Apache License 2.0.
 Upstream author and copyright remain with SongYZZZ; dependency authorship is
 not attributed to this project's participant. See upstream NOTICE/LICENSE.
 

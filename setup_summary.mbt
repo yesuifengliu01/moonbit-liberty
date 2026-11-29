@@ -1,13 +1,15 @@
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum SetupSummaryStatus {
   Met
   Violated
   PartialCoverage
   NoCoverage
   NoEndpoints
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct SetupSummary {
   status : SetupSummaryStatus
   endpoint_count : Int32
@@ -17,7 +19,7 @@ pub(all) struct SetupSummary {
   violating_endpoints : Int32
   worst_slack_seconds : Double?
   worst_negative_slack_seconds : Double?
-} derive(Debug, ToJson)
+}
 
 ///|
 /// Summarize the endpoint slacks already in this report, without rerunning STA.

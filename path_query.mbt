@@ -1,33 +1,38 @@
 ///|
 /// Exact raw names. RegisterQ must identify a supported ff's real Q pin.
+#derive(Eq, Debug, ToJson)
 pub(all) enum PathLaunch {
   InputPort(String, Edge)
   RegisterQ(String, String, Edge)
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
 /// Exact raw names. RegisterD must identify a supported ff's real D pin.
+#derive(Eq, Debug, ToJson)
 pub(all) enum PathCapture {
   OutputPort(String, Edge)
   RegisterD(String, String, Edge)
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) struct PathQuery {
   launch : PathLaunch
   capture : PathCapture
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum PathQueryStatus {
   Found
   NoPath
   UnconstrainedLaunch
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
 /// Selected-source GBA path, not isolated-path slew analysis or global WNS.
 /// Non-Found results have an empty owned path and no numerical query values.
+#derive(Debug, ToJson)
 pub(all) struct QueriedPath {
   status : PathQueryStatus
   launch_pin : String
@@ -38,21 +43,23 @@ pub(all) struct QueriedPath {
   required_seconds : Double?
   queried_slack_seconds : Double?
   path : Array[PathStep]
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct PathQueryAnalysis {
   timing : STAResult
   path_query : QueriedPath
-} derive(Debug, ToJson)
+}
 
 ///|
 /// Several exact path queries over one full-design timing analysis.
 /// Results retain input order and each returned path is independently owned.
+#derive(Debug, ToJson)
 pub(all) struct PathQueriesAnalysis {
   timing : STAResult
   path_queries : Array[QueriedPath]
-} derive(Debug, ToJson)
+}
 
 ///|
 pub extend PathLaunch with Eq::{not_equal, equal}

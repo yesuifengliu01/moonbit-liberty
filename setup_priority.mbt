@@ -1,6 +1,7 @@
 ///|
 /// One exact pin, with its worst known source edge and explicit unknown edges.
 /// Source indices refer to the unchanged original STAResult.endpoints array.
+#derive(Debug, ToJson)
 pub(all) struct SetupEndpointPriority {
   pin : String
   first_source_index : Int32
@@ -10,11 +11,12 @@ pub(all) struct SetupEndpointPriority {
   worst_source_index : Int32?
   worst_edge : Edge?
   worst_slack_seconds : Double?
-} derive(Debug, ToJson)
+}
 
 ///|
 /// A bounded priority query, not a setup pass or an enumeration of timing paths.
 /// All-unknown pins remain visible even when the known selection limit is zero.
+#derive(Debug, ToJson)
 pub(all) struct SetupEndpointPriorities {
   unit : String
   max_endpoints : Int32
@@ -28,7 +30,7 @@ pub(all) struct SetupEndpointPriorities {
   omitted_rankable_endpoints : Int32
   rows : Array[SetupEndpointPriority]
   unranked_endpoints : Array[SetupEndpointPriority]
-} derive(Debug, ToJson)
+}
 
 ///|
 fn prioritize_setup_snapshots(

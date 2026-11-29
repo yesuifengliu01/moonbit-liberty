@@ -1,27 +1,29 @@
 # MoonBit STA
 
-单理想时钟、单角 NLDM（标量/1D/2D）门级时序分析库。参赛账号 `yesuifengliu01`，项目 ID `liberty`，本地模块 `yesuifengliu01/sta`。源码仓库：[yesuifengliu01/moonbit-liberty](https://github.com/yesuifengliu01/moonbit-liberty)。本次源码发布不代表赛事换题批准，也不包含 Mooncakes 包发布或赛事提交。
+单理想时钟、单角 NLDM（标量/1D/2D）门级时序分析库。参赛账号 `yesuifengliu01`，项目 ID `liberty`，模块 `yesuifengliu01/sta`。源码仓库：[yesuifengliu01/moonbit-liberty](https://github.com/yesuifengliu01/moonbit-liberty)。
 
-独立实现网表校验/拓扑排序、集中负载聚合、rise/fall 图传播、clock-to-Q、建立时间约束和可解释路径。Liberty 文本解析、领域模型、Boolean AST 与查表复用 **SongYZZZ/moon-liberty 0.4.1**；OpenSTA 仅作独立验证进程，运行时不依赖它。
+独立实现网表校验/拓扑排序、集中负载聚合、rise/fall 图传播、clock-to-Q、建立时间约束和可解释路径。Liberty 文本解析、领域模型、Boolean AST 与查表复用 **SongYZZZ/moon-liberty 0.5.0**；OpenSTA 仅作独立验证进程，运行时不依赖它。
 
-生态定位（2026-11-09 检索 Mooncakes，结论限于已查包）：[SongYZZZ/moon-liberty](https://github.com/SongYZZZ/moon-liberty) 提供 Liberty 解析与 NLDM 查询；[dtzrttp/moonbit-rtl](https://github.com/dtzrttp/moonbit-rtl) 和 [yzfyzf12345678/moonbit-rtl](https://github.com/yzfyzf12345678/moonbit-rtl) 侧重 Verilog/RTL 前端；[moonrcinspect](https://github.com/alicedhaha/RCInspect) 侧重 SPEF 寄生 RC。本项目复用 Liberty 解析，在已映射单元网表上做 setup STA，并以受限 Yosys `write_json` 导入衔接综合输出。没有发现同一 MoonBit 导入与分析链路的现成包；这不是对整个生态的唯一性声明。
+生态定位（2026-11-30 检索 Mooncakes 全量已发布模块，结论限于已查包）：[SongYZZZ/moon-liberty](https://github.com/SongYZZZ/moon-liberty)（0.5.0）提供 Liberty 解析、库版本变更审计与组合 NLDM 查表；[dtzrttp/moonbit-rtl](https://github.com/dtzrttp/moonbit-rtl) 和 [yzfyzf12345678/moonbit-rtl](https://github.com/yzfyzf12345678/moonbit-rtl) 侧重 Verilog/RTL 前端；[moonrcinspect](https://github.com/alicedhaha/RCInspect) 侧重 SPEF 寄生 RC；[pzq893/moonbit-spice](https://github.com/pzq893/moonbit-spice) 与 [hsy-bit/moonbit-circuit-solver](https://github.com/hsy-bit/moonbit-circuit-solver) 侧重 SPICE 模拟电路求解。本项目复用 Liberty 解析，在已映射单元网表上做 setup STA，并以受限 Yosys `write_json` 导入衔接综合输出。未在 Mooncakes 发现重复的门级 STA + SDC + Yosys 导入分析包。
 
 ## 安装与运行
 
-按 [MoonBit 官方安装教程](https://docs.moonbitlang.com/en/stable/tutorial/tour.html)安装工具链（要求 `moonc` 不低于 `0.10.16`），并从 [Node.js 官网](https://nodejs.org/en/download/)安装 Node.js 24。运行 `moon version --all` 与 `node --version` 确认实际版本。本项目在 Windows 使用 MoonBit SDK `0.10.19+97801ee1b`（moonc `v0.10.19`、moon `0.1.20261029`）及 Node.js `24.18.0` 验证；CI 固定的 SDK/core 下载和 SHA256 见 `tools/ci-toolchain.json`，原 WSL Ubuntu 基线见 [VALIDATION.md](VALIDATION.md)。
+按 [MoonBit 官方安装教程](https://docs.moonbitlang.com/en/stable/tutorial/tour.html)安装工具链（要求 `moonc` 不低于 `1.0.0-rc1`），并从 [Node.js 官网](https://nodejs.org/en/download/)安装 Node.js 24。运行 `moon version --all` 与 `node --version` 确认实际版本。本项目在 Windows 使用 MoonBit SDK `1.0.0-rc1+3c0520448`（moonc `v1.0.0-rc1+3c0520448`、moon `0.1.20261126`）及 Node.js `24.18.0` 验证；CI 固定的 SDK/core 下载和 SHA256 见 `tools/ci-toolchain.json`，原 WSL Ubuntu 基线见 [VALIDATION.md](VALIDATION.md)。
 
-从公开仓库获取源码后，在仓库根目录执行下方命令；`moon update` 下载 `moon.mod` 声明的 MoonLiberty 0.4.1 依赖。分析 CLI 也可从其他目录调用：
+从公开仓库获取源码后，在仓库根目录执行下方命令；`moon update` 下载 `moon.mod` 声明的 MoonLiberty 0.5.0 依赖。分析 CLI 也可从其他目录调用：
 
 ```sh
 git clone https://github.com/yesuifengliu01/moonbit-liberty.git
 cd moonbit-liberty
 ```
 
-首次使用可运行 `node tools/sta.cjs --help`，查看参数、输入要求、退出码与模型边界；无需预先构建或提供输入，也不等待 stdin。只有单独的 `--help` 进入帮助模式，正常输出退出 0；帮助输出失败仍报 stderr、退出 2。分析命令需要下面的 JS 构建。
+首次使用可运行 `node tools/sta.cjs --help`，查看参数、输入要求、退出码与模型边界；无需预先构建或提供输入，也不等待 stdin。只有单独的 `--help` 进入帮助模式，正常输出退出 0；帮助输出失败仍报 stderr、退出 2。也可直接用 `moon run cmd/main` 运行内置 Sky130 最小 MoonBit 示例。Node 分析命令需要下面的 JS 构建。
 
 ```sh
 moon update
 moon check --target all --deny-warn
+moon fmt --check
+moon run cmd/main
 moon build --target js --release
 node tools/sta.cjs examples/sky130-demo.lib examples/sequential.json
 moon test --target js --deny-warn
@@ -29,7 +31,7 @@ moon test --target wasm-gc --deny-warn
 moon test --target native --deny-warn
 ```
 
-新版编译器要求 trait 方法以显式 `extend` 附加；源码已完成迁移，检查与 CI 对所有编译器警告继续按错误处理。CI 还执行全目标 release 构建、Mooncakes 归档生成与内容校验、格式检查和真实文件消费者。`tools/ci-package.py` 核对归档中的 README、许可证、示例与源码，并拒绝凭据、构建缓存和不安全路径。
+源码已完整迁移至 MoonBit `1.0.0-rc1` 规范（包括 `#derive(...)` 属性语法、`Int::to_int64`、显式 `extend` 以及 JS 适配层的 `pkgtype(kind: "foreign_library")` 与 `#export_name(...)` 导出），检查与 CI 对所有编译器警告继续按错误处理（`--deny-warn`）。CI 还执行全目标 release 构建、Mooncakes 归档生成与内容校验、格式检查和真实文件消费者。`tools/ci-package.py` 核对归档中的 README、许可证、示例与源码，并拒绝凭据、构建缓存和不安全路径。
 
 消费者成功输出 `{"ok":true,"schema":"moonbit.sta.v1","result":...}`。分析/参数/IO 错误退出码 2；默认模式正常分析即使存在负 slack 仍退出 0，调用者应检查 `worst_slack_seconds`。`tools/sta.cjs` 负责请求 IO、调用 MoonBit 导出及映射检查退出码；时序计算在 MoonBit 核心。
 
@@ -39,7 +41,7 @@ CLI 的相对输入路径相对于调用者当前目录，编译核心按工具�
 
 Node CLI 的库/请求文件及请求 stdin 必须是合法 UTF-8。坏字节在核心解析前以 `Invalid UTF-8 in Liberty input` 或 `Invalid UTF-8 in request input` 报到 stderr、退出 2，stdout 为空，避免名称被静默替换为 `�`。合法编码的字面 U+FFFD、中文、emoji 和内部 U+FEFF 保留；不按字符内容拒绝名称。直接 JS API 接收已解码的 String，原始字节验证属于 CLI IO 边界。
 
-Node 分析 CLI 及两个分析 JS 适配入口可读取 UTF-8 或带单个 UTF-8 BOM 的库/请求文本。只处理整个输入文本最开头的 U+FEFF；内部名称、SDC 字符串中的字符和源文件字节保留。默认可选 JSON、显式检查和错误优先级不变，实际依赖仍为 MoonLiberty 0.4.1。物理带 BOM 的请求例程可直接运行：
+Node 分析 CLI 及两个分析 JS 适配入口可读取 UTF-8 或带单个 UTF-8 BOM 的库/请求文本。只处理整个输入文本最开头的 U+FEFF；内部名称、SDC 字符串中的字符和源文件字节保留。默认可选 JSON、显式检查和错误优先级不变，当前依赖为 MoonLiberty 0.5.0。物理带 BOM 的请求例程可直接运行：
 
 ```sh
 node tools/sta.cjs --check-setup examples/sky130-demo.lib examples/setup-check-utf8bom.json
@@ -515,7 +517,7 @@ python3 tools/verify-opensta.py --sta /path/to/sta --request examples/four_paths
 
 ## GitHub Actions
 
-[CI 工作流](https://github.com/yesuifengliu01/moonbit-liberty/actions/workflows/ci.yml)使用普通 Ubuntu 24.04 runner，固定 MoonBit `0.10.19+97801ee1b`、对应 core 及 Node `24.11.0`。SDK/core 官方下载地址与 SHA256 在 `tools/ci-toolchain.json`，Actions 引用也固定到提交；版本门禁核对实际 `moonc` 不低于 `0.10.16`。
+[CI 工作流](https://github.com/yesuifengliu01/moonbit-liberty/actions/workflows/ci.yml)使用普通 Ubuntu 24.04 runner，固定 MoonBit `1.0.0-rc1+3c0520448`、对应 core 及 Node `24.11.0`。SDK/core 官方下载地址与 SHA256 在 `tools/ci-toolchain.json`，Actions 引用也固定到提交；版本门禁核对实际 `moonc` 不低于 `1.0.0-rc1`。
 
 工作流执行全目标 check、格式检查、JS/Wasm-GC/native 测试及 release 构建，再以 `python3 tools/ci-consumers.py` 启动真实 CLI 验证示例、普通/检查退出码、BOM stdin、输入错误及关闭报告接收端。另运行 `python3 tools/ci-sdc-diagnostics.py`、`python3 tools/ci-netlist-diagnostics.py` 和 `python3 tools/ci-constraint-context.py`，验证 SDC 命令起点、Netlist 语义路径、缺失 launch 的因果见证及真实文件/API 消费。位置、路径和常数弧 SI 预期独立手工确定，原状态、计数与裕量预期来自示例直连约束；失败会使 job 失败，报告保存在 `_build/ci-*.json`。这不替代完整时序签核或历史外部 OpenSTA 对照。
 

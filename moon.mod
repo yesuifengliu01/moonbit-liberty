@@ -8,8 +8,10 @@ readme = "README.md"
 
 repository = "https://github.com/yesuifengliu01/moonbit-liberty"
 
+keywords = [ "sta", "timing", "liberty", "eda", "sdc", "nldm", "yosys" ]
+
 description = "Single-clock NLDM gate-level timing analysis using MoonLiberty"
 
 import {
-  "SongYZZZ/moon-liberty@0.4.1",
+  "SongYZZZ/moon-liberty@0.5.0",
 }

@@ -1,20 +1,23 @@
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum PeriodBudgetStatus {
   Complete
   Partial
   Unconstrained
   NoPositiveLimit
   FrequencyOverflow
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct EndpointPeriodBound {
   pin : String
   edge : Edge
   bound_seconds : Double?
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct PeriodBudget {
   status : PeriodBudgetStatus
   constrained_endpoint_edges : Int32
@@ -23,13 +26,14 @@ pub(all) struct PeriodBudget {
   minimum_period_seconds : Double?
   maximum_frequency_hz : Double?
   limiting_endpoints : Array[EndpointPeriodBound]
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct PeriodAnalysis {
   timing : STAResult
   budget : PeriodBudget
-} derive(Debug, ToJson)
+}
 
 ///|
 /// Analyze timing and the period bound while all non-period constraints stay fixed.

@@ -3,18 +3,20 @@
 /// Line/column are 1-based; column/offset count UTF-16 code units.
 /// Offset is 0-based in the original String. LF starts a new line, CRLF
 /// contributes two offset units, and a tab contributes one column unit.
+#derive(Debug, Eq, ToJson)
 pub(all) struct SdcSourcePosition {
   line : Int32
   column : Int32
   offset : Int32
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 /// The original typed parser error and an optional command-start position.
 /// Text-budget, library-precondition and missing-clock errors have no position.
+#derive(Debug)
 pub suberror SdcDiagnostic {
   SdcDiagnostic(STAError, SdcSourcePosition?)
-} derive(Debug)
+}
 
 ///|
 priv struct SdcCursor {

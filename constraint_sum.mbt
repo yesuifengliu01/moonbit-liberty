@@ -123,6 +123,6 @@ fn sum_constraints(a : Double, b : Double, c : Double, d : Double) -> Double {
     return (sign | (2047UL << 52)).reinterpret_as_double()
   }
   (sign |
-  (Int64::from_int(exponent).reinterpret_as_uint64() << 52) |
+  (exponent.to_int64().reinterpret_as_uint64() << 52) |
   (significand & fraction_mask)).reinterpret_as_double()
 }

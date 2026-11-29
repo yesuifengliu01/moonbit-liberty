@@ -1,49 +1,57 @@
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum Direction {
   Input
   Output
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum Edge {
   Rise
   Fall
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct Port {
   name : String
   net : String
   direction : Direction
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct Connection {
   pin : String
   net : String
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct GateInstance {
   name : String
   cell : String
   connections : Array[Connection]
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct Net {
   name : String
   wire_cap_farads : Double
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct Netlist {
   ports : Array[Port]
   gates : Array[GateInstance]
   nets : Array[Net]
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct Clock {
   name : String
   port : String
@@ -52,34 +60,38 @@ pub(all) struct Clock {
   fall_slew_seconds : Double
   latency_seconds : Double
   uncertainty_seconds : Double
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct PortValue {
   port : String
   rise : Double?
   fall : Double?
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct TimingConstraints {
   clock : Clock
   input_delays : Array[PortValue]
   output_delays : Array[PortValue]
   input_slews : Array[PortValue]
   output_loads : Array[PortValue]
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct PathStep {
   pin : String
   edge : Edge
   delay_seconds : Double
   arrival_seconds : Double
   arc : String
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct NodeTiming {
   pin : String
   edge : Edge
@@ -88,9 +100,10 @@ pub(all) struct NodeTiming {
   load_farads : Double
   path : Array[PathStep]
   slew_contributor : String
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct EndpointTiming {
   pin : String
   edge : Edge
@@ -99,18 +112,20 @@ pub(all) struct EndpointTiming {
   slack_seconds : Double?
   setup_seconds : Double?
   path : Array[PathStep]
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug, ToJson)
 pub(all) struct STAResult {
   nodes : Array[NodeTiming]
   endpoints : Array[EndpointTiming]
   worst_slack_seconds : Double?
   diagnostics : Array[String]
   topological_order : Array[String]
-} derive(Debug, ToJson)
+}
 
 ///|
+#derive(Debug)
 pub suberror STAError {
   InvalidInput(String)
   Unsupported(String)
@@ -119,7 +134,7 @@ pub suberror STAError {
   CombinationalLoopDetected(Array[String])
   MissingTimingArc(String, String, String)
   LibraryFailure(String)
-} derive(Debug)
+}
 
 ///|
 pub struct STAEngine {

@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum ReferenceIssueCode {
   RefEmptyNetName
   RefDuplicateNetName
@@ -11,30 +12,33 @@ pub(all) enum ReferenceIssueCode {
   RefUnknownPin
   RefMissingPin
   RefUnresolvedNet
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
+#derive(Eq, Debug, ToJson)
 pub(all) enum ReferenceCheckStatus {
   ReferencesResolved
   ReferenceIssuesFound
-} derive(Eq, Debug, ToJson)
+}
 
 ///|
 /// A semantic JSON Pointer plus raw offending/expected name. For a duplicate,
 /// first_pointer identifies the first declaration; missing pin points at the
 /// gate's connections array. This is not a source-character position.
+#derive(Debug, ToJson)
 pub(all) struct NetlistReferenceIssue {
   code : ReferenceIssueCode
   pointer : String
   name : String
   first_pointer : String?
-} derive(Debug, ToJson)
+}
 
 ///|
 /// Only the named scalar-reference profile: no drivers, cycles, pin direction,
 /// numeric ranges, hierarchy, sequential/timing readiness or graph signoff.
 /// matched_pin_connections counts records matching a library pin, including
 /// duplicates and connections whose net target is unresolved.
+#derive(Debug, ToJson)
 pub(all) struct NetlistReferenceReport {
   status : ReferenceCheckStatus
   scope : String
@@ -47,7 +51,7 @@ pub(all) struct NetlistReferenceReport {
   matched_pin_connections : Int32
   issue_count : Int32
   issues : Array[NetlistReferenceIssue]
-} derive(Debug, ToJson)
+}
 
 ///|
 fn reference_issue(
