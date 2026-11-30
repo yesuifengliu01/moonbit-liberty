@@ -1,6 +1,6 @@
 # MoonBit STA
 
-单理想时钟、单角 NLDM（标量/1D/2D）门级时序分析库。参赛账号 `yesuifengliu01`，项目 ID `liberty`，模块 `yesuifengliu01/sta`。源码仓库：[yesuifengliu01/moonbit-liberty](https://github.com/yesuifengliu01/moonbit-liberty)。
+单理想时钟、单角 NLDM（标量/1D/2D）门级时序分析库。参赛账号 `yesuifengliu01`，项目 ID `liberty`，Mooncakes 模块 [`yesuifengliu/sta@0.1.0`](https://mooncakes.io/docs/yesuifengliu/sta)（`moon add yesuifengliu/sta`）。源码仓库：[yesuifengliu01/moonbit-liberty](https://github.com/yesuifengliu01/moonbit-liberty)。
 
 独立实现网表校验/拓扑排序、集中负载聚合、rise/fall 图传播、clock-to-Q、建立时间约束和可解释路径。Liberty 文本解析、领域模型、Boolean AST 与查表复用 **SongYZZZ/moon-liberty 0.5.0**；OpenSTA 仅作独立验证进程，运行时不依赖它。
 

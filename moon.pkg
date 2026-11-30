@@ -6,7 +6,7 @@ import {
 }
 
 import {
-  "yesuifengliu01/sta/testdata",
+  "yesuifengliu/sta/testdata",
   "SongYZZZ/moon-liberty" @liberty,
   "moonbitlang/core/json",
   "moonbitlang/core/debug",

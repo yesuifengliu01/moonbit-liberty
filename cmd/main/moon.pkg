@@ -1,6 +1,6 @@
 import {
-  "yesuifengliu01/sta",
-  "yesuifengliu01/sta/testdata",
+  "yesuifengliu/sta",
+  "yesuifengliu/sta/testdata",
 }
 
 pkgtype(kind: "executable")

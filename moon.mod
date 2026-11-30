@@ -1,4 +1,4 @@
-name = "yesuifengliu01/sta"
+name = "yesuifengliu/sta"
 
 version = "0.1.0"
 
